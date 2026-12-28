@@ -1,0 +1,78 @@
+{
+  "services": [
+    {
+      "name": "Güneş Kontrol Cam Filmi",
+      "slug": "gunes-kontrol-cam-filmi",
+      "short_description": "Yazın içeri giren ısıyı ve göz alan parlamayı azaltır, mekânı daha konforlu yapar.",
+      "description": "Güneş kontrol filmleri, güneş enerjisinin bir bölümünü camdan içeri girmeden yansıtır veya soğurur. Güney ve batı cepheli odalarda sıcaklık artışını, ekranlardaki parlamayı ve eşyaların solmasını azaltır.\n\nKoyuluk ve yansıtma oranı farklı seçenekler vardır. Doğru film; camın tipine, cepheye ve istediğiniz ışık miktarına göre seçilir.",
+      "features": ["Isı kazancını azaltır", "Parlamayı önler", "UV ışınlarını büyük oranda engeller", "Eşyaların solmasını geciktirir"],
+      "film_style": "tint",
+      "sort_order": 1
+    },
+    {
+      "name": "Aynalı Cam Filmi",
+      "slug": "aynali-cam-filmi",
+      "short_description": "Gündüz dışarıdan ayna gibi görünür, içeriden manzaranızı korursunuz.",
+      "description": "Aynalı (reflekte) filmler, ışığın fazla olduğu taraftan bakıldığında ayna etkisi oluşturur. Gündüz dışarısı daha aydınlık olduğu için içerisi görünmez.\n\nÖnemli: Gece iç mekânda ışık açıkken etki tersine döner ve dışarıdan içerisi görülebilir. Gece mahremiyeti için perde kullanmanız veya buzlu film tercih etmeniz gerekir.",
+      "features": ["Gündüz yüksek mahremiyet", "Güçlü ısı yansıtma", "Modern cephe görünümü", "Parlamayı azaltır"],
+      "film_style": "mirror",
+      "sort_order": 2
+    },
+    {
+      "name": "Buzlu ve Kumlama Cam Filmi",
+      "slug": "buzlu-cam-filmi",
+      "short_description": "Işığı kesmeden görüşü kapatır. Banyo, ofis bölmesi ve kapılar için idealdir.",
+      "description": "Buzlu filmler, kumlama cam görünümünü camı değiştirmeden verir. Gece ve gündüz aynı mahremiyeti sağlar.\n\nLogo, yazı veya desen kesimiyle vitrin ve toplantı odalarında kurumsal bir görünüm elde edebilirsiniz.",
+      "features": ["Gece gündüz mahremiyet", "Doğal ışığı korur", "Logo ve desen kesimine uygun", "Sökülüp yenilenebilir"],
+      "film_style": "frosted",
+      "sort_order": 3
+    },
+    {
+      "name": "Dekoratif Cam Filmi",
+      "slug": "dekoratif-cam-filmi",
+      "short_description": "Şeritli ve desenli uygulamalarla camlarınıza karakter katar.",
+      "description": "Dekoratif filmler; şeritli, kademeli, desenli veya renkli seçeneklerle camı tasarımın parçasına dönüştürür.\n\nOfis bölmelerinde göz hizasını kapatırken mekânın ferahlığını korur, büyük cam yüzeylerin fark edilmesini de kolaylaştırır.",
+      "features": ["Özel ölçü ve desen", "Kısmi mahremiyet", "Kurumsal kimliğe uyum", "Cam yüzeyleri görünür kılar"],
+      "film_style": "striped",
+      "sort_order": 4
+    },
+    {
+      "name": "Güvenlik Cam Filmi",
+      "slug": "guvenlik-cam-filmi",
+      "short_description": "Cam kırıldığında parçaları bir arada tutarak yaralanma riskini azaltır.",
+      "description": "Güvenlik filmleri, camın yüzeyinde kalın ve dayanıklı bir katman oluşturur. Darbe, deprem veya patlama durumunda cam parçalarının etrafa saçılmasını büyük ölçüde engeller.\n\nCamdan zorla girişi geciktirir. Şeffaf seçeneklerde görünüm neredeyse hiç değişmez.",
+      "features": ["Parçaların saçılmasını önler", "Zorla girişi geciktirir", "Şeffaf görünüm", "Farklı kalınlık seçenekleri"],
+      "film_style": "clear",
+      "sort_order": 5
+    },
+    {
+      "name": "Isı Yalıtımlı Cam Filmi",
+      "slug": "isi-yalitimli-cam-filmi",
+      "short_description": "Kışın ısı kaybını, yazın ısı kazancını azaltmaya yardımcı olur.",
+      "description": "Low-E özellikli ısı yalıtım filmleri, camdan olan ısı geçişini azaltır. Klima ve kombi kullanımını düşürmeye yardımcı olur.\n\nKazanç; cam tipine, cephe yönüne ve binanın genel yalıtımına bağlı olarak değişir.",
+      "features": ["Dört mevsim konfor", "Enerji tüketimini azaltmaya yardımcı", "Yüksek ışık geçirgenliği", "UV koruması"],
+      "film_style": "thermal",
+      "sort_order": 6
+    }
+  ],
+  "posts": [
+    {
+      "title": "Cam filmi ne işe yarar? Seçmeden önce bilmeniz gerekenler",
+      "slug": "cam-filmi-ne-ise-yarar",
+      "excerpt": "Isı, mahremiyet, güvenlik ve dekorasyon: hangi ihtiyaca hangi film uygundur?",
+      "content": "Cam filmi, mevcut camın yüzeyine uygulanan ince ve çok katmanlı bir malzemedir. Camı değiştirmeden ona yeni özellikler kazandırır.\n\n## Önce ihtiyacınızı belirleyin\n- Oda yazın çok ısınıyorsa: güneş kontrol filmi\n- İçerisi görünmesin istiyorsanız: aynalı veya buzlu film\n- Cam kırılma riski sizi endişelendiriyorsa: güvenlik filmi\n- Görünümü değiştirmek istiyorsanız: dekoratif film\n\n## Cam tipi neden önemli?\nTek cam, çift cam ve lamine camlar güneş altında farklı davranır. Yanlış film seçimi camda ısıl gerilime yol açabilir. Bu yüzden uygulamadan önce cam tipinin kontrol edilmesi gerekir."
+    },
+    {
+      "title": "Aynalı cam filmi gece içeriyi gösterir mi?",
+      "slug": "aynali-cam-filmi-gece-gosterir-mi",
+      "excerpt": "Ayna etkisi ışık farkına bağlıdır. Gece neler değiştiğini anlatıyoruz.",
+      "content": "Evet, gösterebilir. Aynalı film, hangi taraf daha aydınlıksa o taraftan ayna gibi görünür.\n\n## Gündüz\nDışarısı içeriden çok daha aydınlıktır. Dışarıdan bakan kişi yansımayı görür, siz ise manzarayı izlemeye devam edersiniz.\n\n## Gece\nİç mekânda ışık açıkken aydınlık taraf içerisidir. Dışarıdan içerisi seçilebilir.\n\n## Çözüm\n- Akşamları perde veya stor kullanın\n- 24 saat mahremiyet gereken camlarda buzlu film tercih edin\n\nBu farkı sitemizdeki simülatörde gece modunu açarak deneyebilirsiniz."
+    },
+    {
+      "title": "Cam filmi temizliği ve bakımı",
+      "slug": "cam-filmi-bakimi",
+      "excerpt": "Uygulama sonrası ilk günlerde ve sonrasında filminizi nasıl korursunuz?",
+      "content": "Doğru bakım, filmin ömrünü uzatır.\n\n## İlk günler\nUygulamadan sonra camda hafif bulanıklık veya küçük su kabarcıkları görülebilir. Bunlar film kururken kaybolur. Kuruma süresi hava durumuna ve film kalınlığına göre değişir; bu sürede camı silmeyin.\n\n## Sonrasında\n- Yumuşak mikrofiber bez veya temiz bir çekçek kullanın\n- Hafif sabunlu su yeterlidir\n- Aşındırıcı sünger, bıçak ve sert kimyasallardan kaçının\n- Film üzerine bant veya etiket yapıştırmayın"
+    }
+  ]
+}
