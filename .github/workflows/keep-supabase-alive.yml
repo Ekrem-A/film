@@ -1,0 +1,23 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Her 3 günde bir çalışması için (saat 10:00 UTC'de)
+    - cron: '0 10 */3 * *'
+  workflow_dispatch: # Manuel olarak tetiklemek için
+
+jobs:
+  ping-supabase:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Supabase Database
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          curl -s -X GET \
+            "${{ env.SUPABASE_URL }}/rest/v1/?select=1" \
+            -H "apikey: ${{ env.SUPABASE_ANON_KEY }}" \
+            -H "Content-Type: application/json" \
+            && echo "✓ Supabase aktif tutuldu"
