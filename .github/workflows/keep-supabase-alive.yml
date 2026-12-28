@@ -16,8 +16,20 @@ jobs:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
-          curl -s -X GET \
-            "${{ env.SUPABASE_URL }}/rest/v1/?select=1" \
-            -H "apikey: ${{ env.SUPABASE_ANON_KEY }}" \
-            -H "Content-Type: application/json" \
-            && echo "✓ Supabase aktif tutuldu"
+          : "${SUPABASE_URL:?Set the SUPABASE_URL Actions secret}"
+          : "${SUPABASE_ANON_KEY:?Set the SUPABASE_ANON_KEY Actions secret}"
+
+          if curl --silent --fail --retry 3 --retry-all-errors --retry-delay 5 \
+            --connect-timeout 10 --max-time 30 --output /dev/null \
+            "${SUPABASE_URL%/}/rest/v1/services?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}"; then
+            echo "✓ Supabase aktif tutuldu"
+          else
+            status=$?
+            if [ "$status" -eq 6 ]; then
+              echo "::error::Could not resolve the Supabase hostname. Check the SUPABASE_URL secret and project status."
+            else
+              echo "::error::Supabase ping failed (curl exit code $status). Check the URL, API key, and project status."
+            fi
+            exit "$status"
+          fi

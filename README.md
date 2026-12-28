@@ -1,5 +1,16 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Supabase keepalive
+
+The scheduled GitHub Actions workflow queries the `services` table. Configure the
+repository Actions secrets `SUPABASE_URL` (the project's HTTPS API URL, not its
+database connection string) and `SUPABASE_ANON_KEY` (its publishable or anon API
+key). Apply `supabase/schema.sql` first so anonymous reads are allowed.
+
+If the hostname cannot be resolved after retries, verify the project URL in the
+Supabase dashboard and check that the project is active. The workflow can also
+be run manually using **Keep Supabase Alive** in the Actions tab.
+
 ## Getting Started
 
 First, run the development server:
