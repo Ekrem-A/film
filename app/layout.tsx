@@ -30,10 +30,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "cam filmi fiyatı",
       "dekoratif cam filmi",
     ],
-    metadataBase: new URL(siteUrl),
-    alternates: {
-      canonical: siteUrl,
-    },
     openGraph: {
       locale: "tr_TR",
       type: "website",

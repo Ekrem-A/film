@@ -1,18 +1,8 @@
-"use client";
-
-import Script from "next/script";
-
-interface StructuredDataProps {
-  data: Record<string, unknown>;
-}
-
-export function StructuredData({ data }: StructuredDataProps) {
+export function StructuredData({ data }: { data: Record<string, unknown> }) {
   return (
-    <Script
-      id="structured-data"
+    <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-      strategy="afterInteractive"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }
