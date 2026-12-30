@@ -4,8 +4,13 @@ import { ContactForm } from "@/components/site/contact-form";
 import { PageHero } from "@/components/site/sections";
 import { getServices, getSettings } from "@/lib/data";
 import { telHref, whatsappHref } from "@/lib/utils";
+import { generateBreadcrumbSchema } from "@/lib/seo";
+import { StructuredData } from "@/components/structured-data";
 
-export const metadata: Metadata = { title: "İletişim" };
+export const metadata: Metadata = {
+  title: "İletişim",
+  description: "Ücretsiz teklif almak için bizimle iletişime geçin. Telefon, e-posta, WhatsApp veya iletişim formu aracılığıyla bize ulaşabilirsiniz.",
+};
 
 export default async function ContactPage() {
   const [services, settings] = await Promise.all([getServices(), getSettings()]);
@@ -21,8 +26,14 @@ export default async function ContactPage() {
     { icon: "clock", label: "Çalışma saatleri", value: settings.working_hours },
   ];
 
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Ana Sayfa", url: `${process.env.NEXT_PUBLIC_SITE_URL}/` },
+    { name: "İletişim", url: `${process.env.NEXT_PUBLIC_SITE_URL}/contact` },
+  ]);
+
   return (
     <>
+      <StructuredData data={breadcrumbSchema} />
       <PageHero eyebrow="İletişim" title="Teklif isteyin" text="Cam sayısını ve yaklaşık ölçüleri yazmanız daha hızlı dönüş yapmamızı sağlar." />
       <section className="container-page grid items-start gap-8 py-10 sm:py-14 lg:grid-cols-[1fr_1.3fr]">
         <div className="order-2 space-y-3 lg:order-1">
