@@ -26,9 +26,10 @@ export default async function ContactPage() {
     { icon: "clock", label: "Çalışma saatleri", value: settings.working_hours },
   ];
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   const breadcrumbSchema = generateBreadcrumbSchema([
-    { name: "Ana Sayfa", url: `${process.env.NEXT_PUBLIC_SITE_URL}/` },
-    { name: "İletişim", url: `${process.env.NEXT_PUBLIC_SITE_URL}/contact` },
+    { name: "Ana Sayfa", url: `${siteUrl}/` },
+    { name: "İletişim", url: `${siteUrl}/contact` },
   ]);
 
   return (

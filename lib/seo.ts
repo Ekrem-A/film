@@ -1,5 +1,3 @@
-import type { LocalBusiness, BreadcrumbList } from "schema.org";
-
 export function generateOrganizationSchema(settings: {
   site_name: string;
   phone: string;
@@ -9,7 +7,7 @@ export function generateOrganizationSchema(settings: {
 }) {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
-  const schema: LocalBusiness & { "@context": string } = {
+  const schema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": baseUrl,
@@ -39,7 +37,7 @@ export function generateOrganizationSchema(settings: {
 }
 
 export function generateBreadcrumbSchema(items: { name: string; url: string }[]) {
-  const schema: BreadcrumbList & { "@context": string } = {
+  const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({
