@@ -4,6 +4,7 @@ import { refresh, updateTag } from "next/cache";
 import { RESOURCES, type Resource, type ResourceKey } from "../admin-resources";
 import { requireAdmin } from "../auth";
 import { SETTING_FIELDS } from "../constants";
+import { r2PublicUrl } from "../r2";
 import { mediaUrlPrefix } from "../supabase/env";
 import { slugify } from "../utils";
 
@@ -42,7 +43,9 @@ export async function saveRecord(
       const options = field.options ?? [];
       data[field.name] = options.find((o) => o.value === raw)?.value ?? options[0]?.value ?? null;
     } else if (field.type === "image") {
-      if (raw && !raw.startsWith(mediaUrlPrefix)) return { error: "Görseli bu ekrandan yükleyin." };
+      // Supabase adresleri, henüz R2'ye taşınmamış kayıtlar için kabul edilir.
+      const isMedia = raw.startsWith(mediaUrlPrefix) || (r2PublicUrl !== "" && raw.startsWith(`${r2PublicUrl}/`));
+      if (raw && !isMedia) return { error: "Görseli bu ekrandan yükleyin." };
       data[field.name] = raw || null;
     } else {
       data[field.name] = raw || null;

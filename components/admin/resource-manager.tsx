@@ -3,18 +3,11 @@
 import { useState, useTransition } from "react";
 import { deleteRecord, saveRecord } from "@/lib/actions/admin";
 import { RESOURCES, type Field, type Resource, type ResourceKey } from "@/lib/admin-resources";
-import { createClient } from "@/lib/supabase/browser";
-import { MEDIA_BUCKET } from "@/lib/supabase/env";
+import { createUpload } from "@/lib/actions/upload";
+import { IMAGE_TYPES, MAX_IMAGE_BYTES } from "@/lib/media";
 import { Icon } from "../icons";
 
 type Row = Record<string, unknown> & { id: string };
-
-const IMAGE_TYPES: Record<string, string> = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/avif": "avif",
-};
 
 function toValues(resource: Resource, row?: Row) {
   return Object.fromEntries(
@@ -32,7 +25,7 @@ function ImageField({
   onChange,
   onBusy,
 }: {
-  folder: string;
+  folder: ResourceKey;
   value: string;
   onChange: (url: string) => void;
   onBusy: (busy: boolean) => void;
@@ -40,19 +33,25 @@ function ImageField({
   const [status, setStatus] = useState<{ busy?: boolean; error?: string }>({});
 
   async function upload(file: File) {
-    const extension = IMAGE_TYPES[file.type];
-    if (!extension) return setStatus({ error: "JPG, PNG, WEBP veya AVIF yükleyin." });
-    if (file.size > 5 * 1024 * 1024) return setStatus({ error: "Görsel 5 MB'dan küçük olmalı." });
+    if (!Object.hasOwn(IMAGE_TYPES, file.type)) return setStatus({ error: "JPG, PNG, WEBP veya AVIF yükleyin." });
+    if (file.size > MAX_IMAGE_BYTES) return setStatus({ error: "Görsel 5 MB'dan küçük olmalı." });
 
     setStatus({ busy: true });
     onBusy(true);
-    const storage = createClient().storage.from(MEDIA_BUCKET);
-    const path = `${folder}/${crypto.randomUUID()}.${extension}`;
-    const { error } = await storage.upload(path, file, { contentType: file.type });
-    onBusy(false);
-    if (error) return setStatus({ error: `Yüklenemedi: ${error.message}` });
-    setStatus({});
-    onChange(storage.getPublicUrl(path).data.publicUrl);
+    try {
+      const target = await createUpload(folder, file.type, file.size);
+      if ("error" in target) return setStatus({ error: target.error });
+
+      const response = await fetch(target.uploadUrl, { method: "PUT", headers: target.headers, body: file });
+      if (!response.ok) return setStatus({ error: `Yüklenemedi (${response.status}).` });
+
+      setStatus({});
+      onChange(target.publicUrl);
+    } catch {
+      setStatus({ error: "Yüklenemedi. Bağlantınızı ve R2 CORS ayarını kontrol edin." });
+    } finally {
+      onBusy(false);
+    }
   }
 
   return (
