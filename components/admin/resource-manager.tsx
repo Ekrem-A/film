@@ -4,10 +4,14 @@ import { useState, useTransition } from "react";
 import { deleteRecord, saveRecord } from "@/lib/actions/admin";
 import { RESOURCES, type Field, type Resource, type ResourceKey } from "@/lib/admin-resources";
 import { createUpload } from "@/lib/actions/upload";
-import { IMAGE_TYPES, MAX_IMAGE_BYTES } from "@/lib/media";
+import { compressImage } from "@/lib/compress-image";
+import { IMAGE_TYPES, MAX_IMAGE_BYTES, MAX_SOURCE_BYTES } from "@/lib/media";
 import { Icon } from "../icons";
 
 type Row = Record<string, unknown> & { id: string };
+
+const formatSize = (bytes: number) =>
+  bytes < 1024 * 1024 ? `${Math.ceil(bytes / 1024)} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 function toValues(resource: Resource, row?: Row) {
   return Object.fromEntries(
@@ -30,22 +34,26 @@ function ImageField({
   onChange: (url: string) => void;
   onBusy: (busy: boolean) => void;
 }) {
-  const [status, setStatus] = useState<{ busy?: boolean; error?: string }>({});
+  const [status, setStatus] = useState<{ busy?: boolean; error?: string; info?: string }>({});
 
   async function upload(file: File) {
     if (!Object.hasOwn(IMAGE_TYPES, file.type)) return setStatus({ error: "JPG, PNG, WEBP veya AVIF yükleyin." });
-    if (file.size > MAX_IMAGE_BYTES) return setStatus({ error: "Görsel 5 MB'dan küçük olmalı." });
+    if (file.size > MAX_SOURCE_BYTES) return setStatus({ error: "Görsel 30 MB'dan küçük olmalı." });
 
     setStatus({ busy: true });
     onBusy(true);
     try {
-      const target = await createUpload(folder, file.type, file.size);
+      const image = await compressImage(file).catch(() => null);
+      if (!image) return setStatus({ error: "Görsel okunamadı, başka bir dosya deneyin." });
+      if (image.size > MAX_IMAGE_BYTES) return setStatus({ error: "Görsel sıkıştırıldıktan sonra da 5 MB'dan büyük." });
+
+      const target = await createUpload(folder, image.type, image.size);
       if ("error" in target) return setStatus({ error: target.error });
 
-      const response = await fetch(target.uploadUrl, { method: "PUT", headers: target.headers, body: file });
+      const response = await fetch(target.uploadUrl, { method: "PUT", headers: target.headers, body: image });
       if (!response.ok) return setStatus({ error: `Yüklenemedi (${response.status}).` });
 
-      setStatus({});
+      setStatus({ info: `Yüklendi: ${formatSize(file.size)} → ${formatSize(image.size)}` });
       onChange(target.publicUrl);
     } catch {
       setStatus({ error: "Yüklenemedi. Bağlantınızı ve R2 CORS ayarını kontrol edin." });
@@ -77,6 +85,7 @@ function ImageField({
         )}
       </div>
       {status.busy && <p className="mt-2 text-sm text-slate-500">Yükleniyor...</p>}
+      {status.info && <p className="mt-2 text-sm text-emerald-600">{status.info}</p>}
       {status.error && <p role="alert" className="mt-2 text-sm text-red-600">{status.error}</p>}
     </div>
   );
