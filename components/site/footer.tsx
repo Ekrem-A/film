@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NAV_LINKS, type SiteSettings } from "@/lib/constants";
 import { telHref, whatsappHref } from "@/lib/utils";
 import { Icon, WhatsAppIcon } from "../icons";
+import { Logo } from "./logo";
 
 async function CurrentYear() {
   "use cache";
@@ -22,7 +23,7 @@ export function Footer({ settings }: { settings: SiteSettings }) {
     <footer className="bg-ink pb-28 pt-14 text-slate-300 lg:pb-10">
       <div className="container-page grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
-          <p className="text-xl font-bold text-white">{settings.site_name}</p>
+          <Logo siteName={settings.site_name} />
           <p className="mt-3 max-w-sm leading-relaxed">{settings.tagline}</p>
           {settings.instagram && (
             <a href={settings.instagram} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-5 min-h-10 text-sm">

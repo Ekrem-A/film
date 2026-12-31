@@ -58,7 +58,7 @@ Google Analytics 4 tracking kodu
 ### 4. **Site URL Güncelle**
 `.env.local` dosyasında:
 ```env
-NEXT_PUBLIC_SITE_URL=https://www.camfilmiatolyesi.com
+NEXT_PUBLIC_SITE_URL=https://www.camfilmatolyesi.com
 ```
 
 ### 5. **Local Business Bilgilerini Tamamlayın**
