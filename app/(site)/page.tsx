@@ -65,8 +65,8 @@ export default async function HomePage() {
           <div className="animate-rise [animation-delay:150ms]">
             <div className="rounded-3xl border border-white/15 bg-white/10 p-2 shadow-2xl shadow-sky-500/20 backdrop-blur sm:p-3">
               <BeforeAfter
-                before={<WindowScene view="inside" />}
-                after={<WindowScene view="inside" film="tint" />}
+                before={<WindowScene view="inside" eager />}
+                after={<WindowScene view="inside" film="tint" eager />}
                 className="aspect-[4/3]"
               />
             </div>
