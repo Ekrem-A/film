@@ -28,6 +28,7 @@ export function generateOrganizationSchema(settings: {
       availableLanguage: "tr",
     },
     sameAs: settings.instagram ? [settings.instagram] : [],
+    logo: `${baseUrl}/logo.png`,
     image: `${baseUrl}/og-image.jpg`,
     priceRange: "$$",
     description: "Profesyonel güneş kontrol, aynalı, buzlu, dekoratif ve güvenlik cam filmi uygulaması",
@@ -68,7 +69,7 @@ export function generateServiceSchema(service: {
     areaServed: "TR",
     provider: {
       "@type": "LocalBusiness",
-      name: "Cam Filmi Atölyesi",
+      name: "Cam Film Atölyesi",
       url: baseUrl,
     },
   };

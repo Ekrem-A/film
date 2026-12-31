@@ -1,6 +1,6 @@
 // Admin panelindeki "Ayarlar" ekranı bu varsayılanların yerine geçer.
 export const DEFAULT_SETTINGS = {
-  site_name: "Cam Filmi Atölyesi",
+  site_name: "Cam Film Atölyesi",
   tagline: "Profesyonel mimari cam filmi uygulaması",
   phone: "",
   whatsapp: "",

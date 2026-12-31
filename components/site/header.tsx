@@ -6,6 +6,7 @@ import { Suspense, useState } from "react";
 import { NAV_LINKS } from "@/lib/constants";
 import { telHref } from "@/lib/utils";
 import { Icon } from "../icons";
+import { Logo } from "./logo";
 
 function Links({ active, mobile, onNavigate }: { active: string; mobile?: boolean; onNavigate?: () => void }) {
   return NAV_LINKS.map((link) => {
@@ -39,11 +40,8 @@ export function Header({ siteName, phone }: { siteName: string; phone: string })
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/90 text-white backdrop-blur-lg">
       <div className="container-page flex h-16 items-center justify-between gap-3">
-        <Link href="/" onClick={close} className="flex min-w-0 items-center gap-2.5 font-bold">
-          <span className="sheen grid size-9 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-400 to-cyan-200 text-ink">
-            <Icon name="sun" />
-          </span>
-          <span className="truncate">{siteName}</span>
+        <Link href="/" onClick={close} className="min-w-0">
+          <Logo siteName={siteName} />
         </Link>
 
         <nav aria-label="Ana menü" className="hidden items-center gap-0.5 lg:flex">
