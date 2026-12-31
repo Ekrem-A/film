@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const r2PublicUrl = process.env.R2_PUBLIC_URL;
+
+const imageSources: string[] = [];
+if (r2PublicUrl) imageSources.push(`${r2PublicUrl.replace(/\/$/, "")}/**`);
+if (supabaseUrl) imageSources.push(`${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/media/**`);
 
 const nextConfig: NextConfig = {
   experimental: {
@@ -9,9 +14,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    remotePatterns: supabaseUrl
-      ? [new URL(`${supabaseUrl.replace(/\/$/, "")}/storage/v1/object/public/media/**`)]
-      : [],
+    remotePatterns: imageSources.map((source) => new URL(source)),
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
