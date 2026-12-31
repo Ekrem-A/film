@@ -1,5 +1,8 @@
 "use server";
 
+import { after } from "next/server";
+import { getSettings } from "../data";
+import { sendContactMail } from "../mail";
 import { isSupabaseConfigured } from "../supabase/env";
 import { createPublicClient } from "../supabase/public";
 
@@ -40,5 +43,7 @@ export async function sendMessage(_prev: ContactState, formData: FormData): Prom
     console.error("İletişim formu kaydedilemedi:", error.message);
     return fail(unavailable);
   }
+  const { email } = await getSettings();
+  after(() => sendContactMail(email, values));
   return success;
 }
